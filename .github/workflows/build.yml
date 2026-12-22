@@ -18,15 +18,15 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.7'
-      - name: Install SDK 34
+          gradle-version: '8.9'
+      - name: Install SDK 35
         run: |
           export PATH=$ANDROID_HOME/cmdline-tools/latest/bin:$PATH
           yes | sdkmanager --licenses
           sdkmanager "platforms;android-35" "build-tools;35.0.0" "platform-tools"
       - name: Make wrapper if missing
         run: |
-          if [ ! -f gradlew ]; then gradle wrapper --gradle-version 8.7; fi
+          if [ ! -f gradlew ]; then gradle wrapper --gradle-version 8.9; fi
           chmod +x gradlew
       - name: Build Debug APK
         run: ./gradlew assembleDebug --stacktrace
